@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Universo Eres Tú</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Estrellas animadas */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Título principal */
+        .main-title {
+            text-align: center;
+            color: #FFD700;
+            font-size: 2.5rem;
+            padding: 30px 20px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            position: relative;
+            z-index: 10;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            to { text-shadow: 0 0 40px rgba(255, 215, 0, 0.9), 0 0 60px rgba(255, 100, 0, 0.5); }
+        }
+
+        .instruction {
+            text-align: center;
+            color: #aaa;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Sistema solar */
+        .solar-system {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 80px;
+            padding: 40px 20px 100px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Sol */
+        .sun-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .sun {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #FFF5E0, #FFD700, #FF8C00, #FF4500);
+            box-shadow: 0 0 60px #FFD700, 0 0 120px #FF8C00, inset -20px -20px 50px rgba(255, 69, 0, 0.5);
+            animation: sunPulse 4s ease-in-out infinite;
+            cursor: pointer;
+            position: relative;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { box-shadow: 0 0 60px #FFD700, 0 0 120px #FF8C00; transform: scale(1); }
+            50% { box-shadow: 0 0 80px #FFD700, 0 0 160px #FF8C00, 0 0 200px #FF4500; transform: scale(1.05); }
+        }
+
+        .sun-label {
+            color: #FFD700;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+        }
+
+        .sun-message {
+            color: #fff;
+            font-size: 1.3rem;
+            text-align: center;
+            max-width: 400px;
+            line-height: 1.6;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Órbita decorativa */
+        .orbit {
+            width: 300px;
+            height: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Planetas */
+        .planet-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .planet-label {
+            color: #87CEEB;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .planet {
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .planet:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Mercurio */
+        .mercury {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 30% 30%, #C0C0C0, #8C8C8C, #4A4A4A);
+            box-shadow: inset -8px -8px 20px rgba(0,0,0,0.5), 0 0 20px rgba(192, 192, 192, 0.3);
+            animation-delay: 0s;
+        }
+
+        /* Venus */
+        .venus {
+            width: 75px;
+            height: 75px;
+            background: radial-gradient(circle at 30% 30%, #FFE4B5, #DEB887, #CD853F);
+            box-shadow: inset -10px -10px 25px rgba(0,0,0,0.4), 0 0 25px rgba(222, 184, 135, 0.3);
+            animation-delay: 1s;
+        }
+
+        /* Tierra */
+        .earth {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #87CEEB, #4682B4, #228B22, #191970);
+            box-shadow: inset -10px -10px 25px rgba(0,0,0,0.5), 0 0 30px rgba(70, 130, 180, 0.4);
+            position: relative;
+            animation-delay: 2s;
+        }
+
+        .earth::after {
+            content: '';
+            position: absolute;
+            width: 120%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -10%;
+            left: -10%;
+            transform: rotate(-5deg);
+        }
+
+        /* Marte */
+        .mars {
+            width: 65px;
+            height: 65px;
+            background: radial-gradient(circle at 30% 30%, #FF6347, #CD5C5C, #8B0000);
+            box-shadow: inset -8px -8px 20px rgba(0,0,0,0.5), 0 0 25px rgba(205, 92, 92, 0.3);
+            animation-delay: 3s;
+        }
+
+        /* Júpiter */
+        .jupiter {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(180deg, 
+                #D2691E 0%, #CD853F 15%, #D2691E 30%, 
+                #F4A460 45%, #D2691E 60%, #CD853F 75%, 
+                #8B4513 90%, #D2691E 100%);
+            box-shadow: inset -15px -15px 40px rgba(0,0,0,0.5), 0 0 40px rgba(210, 105, 30, 0.3);
+            position: relative;
+            animation-delay: 4s;
+        }
+
+        .jupiter::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 20px;
+            background: radial-gradient(ellipse, #B22222, #8B0000);
+            border-radius: 50%;
+            top: 60%;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(178, 34, 34, 0.5);
+        }
+
+        /* Saturno */
+        .saturn-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .saturn {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #F0E68C, #DAA520, #B8860B);
+            box-shadow: inset -12px -12px 30px rgba(0,0,0,0.5), 0 0 35px rgba(218, 165, 32, 0.3);
+            animation-delay: 5s;
+        }
+
+        .saturn-rings {
+            position: absolute;
+            width: 200px;
+            height: 60px;
+            border: 8px solid rgba(218, 165, 32, 0.6);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-20deg);
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(218, 165, 32, 0.2);
+        }
+
+        .saturn-rings::after {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 40px;
+            border: 4px solid rgba(240, 230, 140, 0.4);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Urano */
+        .uranus {
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle at 30% 30%, #E0FFFF, #AFEEEE, #5F9EA0, #008B8B);
+            box-shadow: inset -10px -10px 25px rgba(0,0,0,0.5), 0 0 30px rgba(175, 238, 238, 0.3);
+            animation-delay: 1.5s;
+        }
+
+        /* Neptuno */
+        .neptune {
+            width: 88px;
+            height: 88px;
+            background: radial-gradient(circle at 30% 30%, #4169E1, #0000CD, #00008B, #191970);
+            box-shadow: inset -10px -10px 25px rgba(0,0,0,0.5), 0 0 30px rgba(65, 105, 225, 0.3);
+            animation-delay: 2.5s;
+        }
+
+        /* Mensaje emergente */
+        .message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(10, 15, 30, 0.95);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            max-width: 400px;
+            z-index: 1000;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: none;
+        }
+
+        .message.active {
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: all;
+        }
+
+        .message h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .message p {
+            color: #E0E0E0;
+            line-height: 1.6;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: transparent;
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: #FFD700;
+            color: #000;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Conector orbital */
+        .connector {
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .main-title { font-size: 1.8rem; }
+            .sun { width: 150px; height: 150px; }
+            .jupiter { width: 100px; height: 100px; }
+            .saturn { width: 90px; height: 90px; }
+            .saturn-rings { width: 150px; height: 45px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrellas -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Título -->
+    <h1 class="main-title">✨ Mi Universo Eres Tú ✨</h1>
+    <p class="instruction">🪐 Toca cada planeta para descubrir un mensaje 🪐</p>
+
+    <!-- Sistema Solar -->
+    <div class="solar-system">
+
+        <!-- Sol -->
+        <div class="sun-container">
+            <div class="sun" onclick="showMessage('Sol', 'Eres tú... Todo mi universo gira alrededor de ti. Eres mi luz, mi calor y mi razón para brillar cada día. ☀️❤️')"></div>
+            <span class="sun-label">SOL</span>
+            <p class="sun-message">"Eres tú... Todo mi universo"</p>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Mercurio -->
+        <div class="planet-row">
+            <span class="planet-label">Planeta Mercurio</span>
+            <div class="planet mercury" onclick="showMessage('Mercurio', 'Eres la primera persona en la que pienso al despertar. Mi estrella más cercana. 💫')"></div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Venus -->
+        <div class="planet-row">
+            <span class="planet-label">Planeta Venus</span>
+            <div class="planet venus" onclick="showMessage('Venus', 'Eres el amor más hermoso que ha existido. Brillas con una luz que ilumina mi mundo. 💕')"></div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Tierra -->
+        <div class="planet-row">
+            <span class="planet-label">Planeta Tierra</span>
+            <div class="planet earth" onclick="showMessage('Tierra', 'Eres mi hogar, mi lugar seguro, donde quiera que estés. Contigo todo tiene sentido. 🌍💚')"></div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Marte -->
+        <div class="planet-row">
+            <span class="planet-label">Planeta Marte</span>
+            <div class="planet mars" onclick="showMessage('Marte', 'Mi pasión por ti es inmensa, roja y ardiente como el fuego más intenso. 🔥❤️')"></div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Júpiter -->
+        <div class="planet-row">
+            <span class="planet-label">Planeta Júpiter</span>
+            <div class="planet jupiter" onclick="showMessage('Júpiter', 'Eres gigante en mi corazón. Mi amor por ti no tiene límites, es inmenso e infinito. 🌟')"></div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Saturno -->
+        <div class="saturn-container">
+            <span class="planet-label">Planeta Saturno</span>
+            <div style="position: relative;">
+                <div class="planet saturn" onclick="showMessage('Saturno', 'Nuestro amor es un círculo perfecto, sin principio ni fin. Eterno como los anillos del tiempo. 💍✨')"></div>
+                <div class="saturn-rings"></div>
+            </div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Urano -->
+        <div class="planet-row">
+            <span class="planet-label">Planeta Urano</span>
+            <div class="planet uranus" onclick="showMessage('Urano', 'Eres única, diferente a todas, especial de una manera que solo yo puedo entender. 💙')"></div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Neptuno -->
+        <div class="planet-row">
+            <span class="planet-label">Planeta Neptuno</span>
+            <div class="planet neptune" onclick="showMessage('Neptuno', 'Eres el misterio más hermoso que quiero descubrir todos los días de mi vida. 🌊💙')"></div>
+        </div>
+
+    </div>
+
+    <!-- Overlay y mensaje -->
+    <div class="overlay" id="overlay" onclick="closeMessage()"></div>
+    <div class="message" id="message">
+        <h3 id="msgTitle"></h3>
+        <p id="msgText"></p>
+        <button class="close-btn" onclick="closeMessage()">Cerrar 💫</button>
+    </div>
+
+    <script>
+        // Generar estrellas aleatorias
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Mostrar mensaje
+        function showMessage(planet, text) {
+            document.getElementById('msgTitle').textContent = planet;
+            document.getElementById('msgText').textContent = text;
+            document.getElementById('message').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        // Cerrar mensaje
+        function closeMessage() {
+            document.getElementById('message').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // Cerrar con tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMessage();
+        });
+    </script>
+</body>
+</html>
